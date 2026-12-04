@@ -20,16 +20,19 @@
     --gray-7: #0b0c0f;
 
     --border: #262930;
+    --border-strong: #3a3e47;
+    --surface: #060709;
+    --surface-elevated: #0c0e12;
     --secondary: #121419;
     --secondary-foreground: #f2f0eb;
     --muted: #121419;
     --muted-foreground: #8e9299;
     --accent: #1d2027;
     --accent-foreground: #f2f0eb;
-    --code-background: #0b0c0f;
+    --code-background: #08090c;
     --popover-background: #0b0c0f;
     --popover-foreground: #f2f0eb;
-    --card: #0b0c0f;
+    --card: #060709;
     --card-foreground: #f2f0eb;
     --markdown-foreground: #d4d1ca;
 
@@ -63,6 +66,9 @@
     --gray-7: #f2f0eb;
 
     --border: #e2e0d8;
+    --border-strong: #c8c6be;
+    --surface: #ffffff;
+    --surface-elevated: #f6f4ee;
     --secondary: #f2f0eb;
     --secondary-foreground: #111113;
     --muted: #f2f0eb;
@@ -92,16 +98,15 @@
     --selection-foreground: #ffffff;
   }
 
-  /* Línea sutil en header y separación limpia */
   header.header {
     border-bottom: 1px solid var(--border);
   }
 
-  /* Botón primario con acento naranja quirúrgico */
   .sl-link-button.primary {
     background-color: var(--primary);
     color: var(--primary-foreground);
     font-weight: 600;
+    transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .sl-link-button.primary:hover {
@@ -113,6 +118,7 @@
     border: 1px solid var(--border);
     background-color: transparent;
     color: var(--foreground);
+    transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .sl-link-button.secondary:hover {
@@ -120,62 +126,472 @@
     background-color: var(--secondary);
   }
 
-  /* Hero announcement pill sobrio */
-  .hero .announcement {
-    border: 1px solid var(--border);
-    background-color: var(--secondary);
+  /* Contenedor extendido de portada para la estación de investigación */
+  main:has(.ws-shell) {
+    --sl-content-width: 78rem;
+  }
+
+  main:has(.ws-shell) .content-panel {
+    padding-top: 1.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  main:has(.ws-shell) .page-title {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  main:has(.ws-shell) .page-title-header h1 {
+    font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.03em;
     color: var(--foreground);
   }
 
-  .hero .announcement:hover {
-    border-color: color-mix(in oklab, var(--orange) 55%, var(--border));
+  main:has(.ws-shell) .page-description {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    max-width: 65ch;
   }
 
-  /* Tarjetas unificadas sin paleta arcoíris: superficie sobria + acento quirúrgico */
-  .sl-markdown-content :is(.card, .sl-link-card) {
+  /* Estación de trabajo de investigación */
+  .ws-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    color: var(--foreground);
+  }
+
+  .ws-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding: 0.7rem 0.9rem;
+    background-color: var(--surface);
     border: 1px solid var(--border);
-    background-color: var(--code-background);
-    transition: border-color 0.18s ease, background-color 0.18s ease;
   }
 
-  .sl-markdown-content :is(.card, .sl-link-card):hover {
-    border-color: color-mix(in oklab, var(--orange) 48%, var(--border));
-    background-color: color-mix(in oklab, var(--code-background) 80%, var(--secondary));
-  }
-
-  .sl-markdown-content .card:nth-child(n) {
-    --card-icon-background: var(--orange-low);
-    --sl-card-border: var(--border);
-    --sl-card-bg: var(--code-background);
-  }
-
-  .sl-markdown-content .card .icon {
-    color: var(--orange);
-    background-color: var(--orange-low);
-    border: 1px solid color-mix(in oklab, var(--orange) 24%, transparent);
-  }
-
-  /* Etiquetas monoespaciadas discretas */
-  .lab-tag {
-    display: inline-block;
+  .ws-prompt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
     font-family: var(--sl-font-mono);
-    font-size: 0.72rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    min-width: 0;
+  }
+
+  .ws-prompt-prefix {
+    color: var(--orange);
     font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--orange);
-    margin-bottom: 0.35rem;
   }
 
-  .lab-meta {
-    display: block;
-    margin-top: 0.65rem;
-    font-family: var(--sl-font-mono);
-    font-size: 0.75rem;
+  .ws-prompt-sep {
     color: var(--muted-foreground);
   }
 
-  /* Enlaces en contenido */
+  .ws-command {
+    color: var(--foreground);
+    background: transparent;
+    padding: 0;
+    font-size: 0.8125rem;
+    word-break: break-word;
+  }
+
+  /* Control segmentado conectado (sin muro de botones) */
+  .ws-tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    border: 1px solid var(--border);
+    background-color: var(--code-background);
+  }
+
+  .ws-tab {
+    appearance: none;
+    border: 0;
+    border-inline-end: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted-foreground);
+    font-family: var(--sl-font);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    padding: 0.42rem 0.78rem;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ws-tab:last-child {
+    border-inline-end: 0;
+  }
+
+  .ws-tab:hover {
+    color: var(--foreground);
+    background-color: var(--secondary);
+  }
+
+  .ws-tab.is-active {
+    color: var(--primary-foreground);
+    background-color: var(--primary);
+    font-weight: 600;
+  }
+
+  /* Rejilla principal de 2 paneles */
+  .ws-grid {
+    display: grid;
+    grid-template-columns: minmax(17rem, 32%) minmax(0, 1fr);
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+  }
+
+  .ws-tree {
+    border-inline-end: 1px solid var(--border);
+    background-color: var(--code-background);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ws-pane-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+    background-color: var(--surface-elevated);
+  }
+
+  .ws-pane-title {
+    margin: 0;
+    font-family: var(--sl-font-mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .ws-pane-count {
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.8125rem;
+    color: var(--orange);
+  }
+
+  .ws-node-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ws-node-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ws-node-item:last-child {
+    border-bottom: 0;
+  }
+
+  .ws-node-item[hidden] {
+    display: none;
+  }
+
+  .ws-node {
+    width: 100%;
+    text-align: left;
+    appearance: none;
+    border: 0;
+    border-inline-start: 2px solid transparent;
+    background: transparent;
+    padding: 0.8rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    cursor: pointer;
+    transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ws-node:hover {
+    background-color: var(--secondary);
+  }
+
+  .ws-node.is-active {
+    background-color: var(--surface);
+    border-inline-start-color: var(--orange);
+  }
+
+  .ws-node-path {
+    font-family: var(--sl-font-mono);
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+    word-break: break-word;
+  }
+
+  .ws-node.is-active .ws-node-path {
+    color: var(--orange);
+  }
+
+  .ws-node-title {
+    font-family: var(--sl-font);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--foreground);
+  }
+
+  /* Visor derecho del dossier */
+  .ws-reader {
+    padding: 1.35rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+  }
+
+  .ws-reader-head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .ws-reader-title {
+    margin: 0;
+    font-size: 1.4rem;
+    line-height: 1.22;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+  }
+
+  .ws-reader-summary {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--markdown-foreground);
+    max-width: 65ch;
+  }
+
+  .ws-meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    border: 1px solid var(--border);
+  }
+
+  .ws-meta-table th,
+  .ws-meta-table td {
+    padding: 0.52rem 0.7rem;
+    border-bottom: 1px solid var(--border);
+    border-inline-end: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .ws-meta-table tr:last-child th,
+  .ws-meta-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .ws-meta-table td:last-child {
+    border-inline-end: 0;
+  }
+
+  .ws-meta-table th {
+    font-family: var(--sl-font-mono);
+    font-weight: 600;
+    color: var(--muted-foreground);
+    background-color: var(--code-background);
+    white-space: nowrap;
+    width: 1%;
+  }
+
+  .ws-meta-table td {
+    color: var(--foreground);
+  }
+
+  .ws-meta-table code {
+    font-family: var(--sl-font-mono);
+    font-size: 0.8125rem;
+    color: var(--orange);
+    background: transparent;
+    padding: 0;
+  }
+
+  .ws-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .ws-section-title {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .ws-section-body {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--markdown-foreground);
+    max-width: 65ch;
+  }
+
+  .ws-findings-list {
+    margin: 0;
+    padding-inline-start: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--markdown-foreground);
+    max-width: 65ch;
+  }
+
+  .ws-findings-list li::marker {
+    color: var(--orange);
+  }
+
+  .ws-reader-footer {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+  }
+
+  .ws-cmd-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .ws-cmd-label {
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+  }
+
+  .ws-cmd-code {
+    font-family: var(--sl-font-mono);
+    font-size: 0.8125rem;
+    color: var(--foreground);
+    background: var(--code-background);
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.6rem;
+    word-break: break-word;
+  }
+
+  .ws-cta {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.55rem 1rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+  }
+
+  /* Parte inferior: tabla de índice + diagrama de laboratorio */
+  .ws-lower-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(18rem, 1fr);
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+
+  .ws-index-panel,
+  .ws-schematic-panel {
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ws-table-scroll {
+    overflow-x: auto;
+    width: 100%;
+  }
+
+  .ws-index-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ws-index-table th,
+  .ws-index-table td {
+    padding: 0.65rem 0.8rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.45;
+  }
+
+  .ws-index-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .ws-index-table tbody tr[hidden] {
+    display: none;
+  }
+
+  .ws-index-table th {
+    font-weight: 600;
+    color: var(--muted-foreground);
+    background-color: var(--code-background);
+    white-space: nowrap;
+  }
+
+  .ws-col-path code {
+    font-family: var(--sl-font-mono);
+    font-size: 0.8125rem;
+    color: var(--orange);
+    white-space: nowrap;
+  }
+
+  .ws-col-action {
+    white-space: nowrap;
+  }
+
+  .ws-col-action a {
+    color: var(--foreground);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+    text-underline-offset: 3px;
+    transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ws-col-action a:hover {
+    color: var(--orange);
+  }
+
+  .ws-diagram {
+    margin: 0;
+    padding: 1.15rem;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    font-family: var(--sl-font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--foreground);
+    background-color: var(--code-background);
+  }
+
+  /* Coherencia en páginas internas de experimentos y metodología */
   .sl-markdown-content a:not(.sl-link-button):not(.sl-link-card) {
     text-decoration-color: color-mix(in oklab, var(--orange) 55%, transparent);
     text-underline-offset: 3px;
@@ -184,5 +600,60 @@
   .sl-markdown-content a:not(.sl-link-button):not(.sl-link-card):hover {
     color: var(--orange);
     text-decoration-color: var(--orange);
+  }
+
+  .sl-markdown-content table {
+    font-variant-numeric: tabular-nums;
+    border: 1px solid var(--border);
+  }
+
+  /* Responsive móvil y tablet */
+  @media (max-width: 960px) {
+    .ws-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .ws-tree {
+      border-inline-end: 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ws-lower-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ws-reader {
+      padding: 1rem;
+    }
+
+    .ws-meta-table,
+    .ws-meta-table tbody,
+    .ws-meta-table tr,
+    .ws-meta-table th,
+    .ws-meta-table td {
+      display: block;
+      width: 100%;
+    }
+
+    .ws-meta-table th,
+    .ws-meta-table td {
+      border-inline-end: 0;
+    }
+
+    .ws-meta-table tr:last-child td:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ws-tab,
+    .ws-node,
+    .ws-col-action a,
+    .sl-link-button.primary,
+    .sl-link-button.secondary {
+      transition: none;
+    }
   }
 }

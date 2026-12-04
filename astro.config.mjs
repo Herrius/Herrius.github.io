@@ -7,7 +7,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Enrique Ubaldo',
-      description: 'Applied Offensive Security Lab — Web/API, Cloud/DevSecOps & AI/LLM Security',
+      description: 'Applied Offensive Security Lab: Web/API, Cloud/DevSecOps & AI/LLM Security',
       defaultLocale: 'root',
       locales: {
         root: {

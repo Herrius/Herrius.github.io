@@ -1,72 +1,9 @@
 ---
-title: Enrique Ubaldo — Applied Security Lab
-description: Controlled experiments in Web/API AppSec, Cloud/DevSecOps, and AI/LLM Security.
+title: "Enrique Ubaldo: Offensive Security Research"
+description: Applied offensive security notes across Web/API AppSec, Cloud/DevSecOps, and AI/LLM Security.
 template: splash
-hero:
-  layout: centered
-  announcement:
-    text: Applied Offensive Security Lab · EN / ES
-    link: /methodology/
-  title: Controlled experiments in Web, Cloud & AI Security.
-  tagline: Open field notes by an Offensive Security Consultant. Each entry tests a concrete assumption in an isolated environment and documents what holds up, what breaks, and what changes in production.
-  actions:
-    - text: Explore Experiments
-      link: /experiments/
-      icon: right-arrow
-      variant: primary
-    - text: Lab Method
-      link: /methodology/
-      variant: secondary
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import ResearchWorkstation from '../../components/ResearchWorkstation.astro';
 
-## Active Research Tracks
-
-<CardGrid>
-  <Card title="Web & API AppSec" icon="padlock">
-    <span class="lab-tag">WEB / API</span>
-
-    Authorization boundaries (IDOR/BOLA, BFLA), session lifecycle, business logic flaws, and manual verification vs. automated SAST/DAST coverage.
-
-    [View track](/experiments/)
-  </Card>
-  <Card title="Cloud & DevSecOps (AWS / Azure)" icon="server">
-    <span class="lab-tag">CLOUD / DEVSECOPS</span>
-
-    IAM privilege boundaries, CI/CD security gates in GitHub Actions, misconfigurations across serverless and storage services, and detection gaps.
-
-    [View track](/experiments/)
-  </Card>
-  <Card title="AI & LLM Security" icon="puzzle">
-    <span class="lab-tag">AI / LLM</span>
-
-    Multi-turn prompt injection, indirect injection in RAG and tool-calling flows, MCP privilege boundaries, and reproducible harnesses with PyRIT & garak.
-
-    [View track](/experiments/)
-  </Card>
-</CardGrid>
-
-## Lab Standard & Profile
-
-<CardGrid>
-  <Card title="Four-Step Experiment Standard" icon="approve-check">
-    <span class="lab-tag">METHODOLOGY</span>
-
-    1. **Hypothesis** — A realistic claim or blind spot in engineering teams.
-    2. **Controlled Lab** — Reproducible local or sandbox setup.
-    3. **Evidence & Limits** — Raw observations, failed attempts, and edge cases.
-    4. **Practical Takeaway** — Which control actually reduces risk.
-
-    [Read scope & ethical boundaries](/methodology/)
-  </Card>
-  <Card title="Background & Credentials" icon="open-book">
-    <span class="lab-tag">PROFILE</span>
-
-    Offensive security assessments since June 2025 across web apps, APIs, Android, infrastructure, and AWS (OWASP methodology, manual PoCs, retesting), DevSecOps pipelines in GitHub Actions, and AWS/LLM security reviews.
-
-    <span class="lab-meta">CAPen (merit) · CARTS · AzRTS · OCO-AI · CRTA · MCRTA · CNPen · Security+</span>
-
-    [LinkedIn](https://www.linkedin.com/in/herrius) · [GitHub](https://github.com/Herrius)
-  </Card>
-</CardGrid>
+<ResearchWorkstation lang="en" />

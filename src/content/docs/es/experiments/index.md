@@ -1,4 +1,7 @@
-# Experimentos
+---
+title: Experimentos
+description: Notas de campo organizadas en Web/API AppSec, Cloud/DevSecOps y Seguridad de IA/LLMs.
+---
 
 Las notas de campo se organizan según las tres verticales del laboratorio. Cada entrada se publica únicamente tras ejecutar pruebas reproducibles en un entorno aislado y documentar tanto los resultados como los límites del ensayo.
 
@@ -22,4 +25,4 @@ Centrada en *prompt injection* directo e indirecto, evasiones multiturno, privil
 
 ---
 
-Consulta [Método del Laboratorio](../methodology.md) para ver la estructura fija y los límites de alcance aplicados a cada experimento.
+Consulta [Método del Laboratorio](/es/methodology/) para ver la estructura fija y los límites de alcance aplicados a cada experimento.

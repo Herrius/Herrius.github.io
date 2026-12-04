@@ -1,0 +1,188 @@
+@layer starlight, black, custom;
+
+@layer custom {
+  :root:root {
+    --sl-font: 'Inter', var(--font-geist), system-ui, -apple-system, sans-serif;
+    --sl-font-mono: 'JetBrains Mono', var(--font-geist-mono), ui-monospace, monospace;
+  }
+
+  /* Identidad visual principal: negro puro #000000, blanco hueso #F2F0EB, acento quirúrgico #F06428 */
+  :root[data-theme='dark'] {
+    --background: #000000;
+    --foreground: #f2f0eb;
+
+    --gray-1: #f2f0eb;
+    --gray-2: #d4d1ca;
+    --gray-3: #8e9299;
+    --gray-4: #6a6e77;
+    --gray-5: #3a3e47;
+    --gray-6: #1e2128;
+    --gray-7: #0b0c0f;
+
+    --border: #262930;
+    --secondary: #121419;
+    --secondary-foreground: #f2f0eb;
+    --muted: #121419;
+    --muted-foreground: #8e9299;
+    --accent: #1d2027;
+    --accent-foreground: #f2f0eb;
+    --code-background: #0b0c0f;
+    --popover-background: #0b0c0f;
+    --popover-foreground: #f2f0eb;
+    --card: #0b0c0f;
+    --card-foreground: #f2f0eb;
+    --markdown-foreground: #d4d1ca;
+
+    --primary: #f06428;
+    --primary-foreground: #000000;
+
+    --orange-low: rgba(240, 100, 40, 0.14);
+    --orange: #f06428;
+    --orange-high: #ff824d;
+
+    --sl-color-text-accent: #f06428;
+    --sl-color-accent-low: rgba(240, 100, 40, 0.14);
+    --sl-color-accent: #f06428;
+    --sl-color-accent-high: #ff824d;
+
+    --selection: #f06428;
+    --selection-foreground: #000000;
+  }
+
+  /* Modo claro editorial tipo ensayo */
+  :root[data-theme='light'] {
+    --background: #faf9f6;
+    --foreground: #111113;
+
+    --gray-1: #111113;
+    --gray-2: #2d2e33;
+    --gray-3: #5b5e66;
+    --gray-4: #7a7d86;
+    --gray-5: #c8c6be;
+    --gray-6: #e2e0d8;
+    --gray-7: #f2f0eb;
+
+    --border: #e2e0d8;
+    --secondary: #f2f0eb;
+    --secondary-foreground: #111113;
+    --muted: #f2f0eb;
+    --muted-foreground: #5b5e66;
+    --accent: #ebe8df;
+    --accent-foreground: #111113;
+    --code-background: #f3f1ec;
+    --popover-background: #ffffff;
+    --popover-foreground: #111113;
+    --card: #ffffff;
+    --card-foreground: #111113;
+    --markdown-foreground: #2d2e33;
+
+    --primary: #d9531e;
+    --primary-foreground: #ffffff;
+
+    --orange-low: rgba(217, 83, 30, 0.10);
+    --orange: #d9531e;
+    --orange-high: #b84214;
+
+    --sl-color-text-accent: #d9531e;
+    --sl-color-accent-low: rgba(217, 83, 30, 0.10);
+    --sl-color-accent: #d9531e;
+    --sl-color-accent-high: #b84214;
+
+    --selection: #d9531e;
+    --selection-foreground: #ffffff;
+  }
+
+  /* Línea sutil en header y separación limpia */
+  header.header {
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Botón primario con acento naranja quirúrgico */
+  .sl-link-button.primary {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    font-weight: 600;
+  }
+
+  .sl-link-button.primary:hover {
+    background-color: var(--orange-high);
+    color: var(--primary-foreground);
+  }
+
+  .sl-link-button.secondary {
+    border: 1px solid var(--border);
+    background-color: transparent;
+    color: var(--foreground);
+  }
+
+  .sl-link-button.secondary:hover {
+    border-color: color-mix(in oklab, var(--orange) 50%, var(--border));
+    background-color: var(--secondary);
+  }
+
+  /* Hero announcement pill sobrio */
+  .hero .announcement {
+    border: 1px solid var(--border);
+    background-color: var(--secondary);
+    color: var(--foreground);
+  }
+
+  .hero .announcement:hover {
+    border-color: color-mix(in oklab, var(--orange) 55%, var(--border));
+  }
+
+  /* Tarjetas unificadas sin paleta arcoíris: superficie sobria + acento quirúrgico */
+  .sl-markdown-content :is(.card, .sl-link-card) {
+    border: 1px solid var(--border);
+    background-color: var(--code-background);
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+  }
+
+  .sl-markdown-content :is(.card, .sl-link-card):hover {
+    border-color: color-mix(in oklab, var(--orange) 48%, var(--border));
+    background-color: color-mix(in oklab, var(--code-background) 80%, var(--secondary));
+  }
+
+  .sl-markdown-content .card:nth-child(n) {
+    --card-icon-background: var(--orange-low);
+    --sl-card-border: var(--border);
+    --sl-card-bg: var(--code-background);
+  }
+
+  .sl-markdown-content .card .icon {
+    color: var(--orange);
+    background-color: var(--orange-low);
+    border: 1px solid color-mix(in oklab, var(--orange) 24%, transparent);
+  }
+
+  /* Etiquetas monoespaciadas discretas */
+  .lab-tag {
+    display: inline-block;
+    font-family: var(--sl-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 0.35rem;
+  }
+
+  .lab-meta {
+    display: block;
+    margin-top: 0.65rem;
+    font-family: var(--sl-font-mono);
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+  }
+
+  /* Enlaces en contenido */
+  .sl-markdown-content a:not(.sl-link-button):not(.sl-link-card) {
+    text-decoration-color: color-mix(in oklab, var(--orange) 55%, transparent);
+    text-underline-offset: 3px;
+  }
+
+  .sl-markdown-content a:not(.sl-link-button):not(.sl-link-card):hover {
+    color: var(--orange);
+    text-decoration-color: var(--orange);
+  }
+}

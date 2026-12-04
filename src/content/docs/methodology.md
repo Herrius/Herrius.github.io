@@ -1,4 +1,7 @@
-# Lab Method & Ethical Scope
+---
+title: Lab Method & Ethical Scope
+description: Four-step structure and strict legal boundaries applied to every experiment.
+---
 
 Every experiment published here follows a fixed four-step structure designed to keep technical claims verifiable and concise.
 

@@ -1,4 +1,7 @@
-# Método del Laboratorio y Alcance Ético
+---
+title: Método del Laboratorio y Alcance Ético
+description: Estructura fija de cuatro pasos y límites éticos aplicados a cada experimento.
+---
 
 Cada experimento publicado aquí sigue una estructura fija de cuatro pasos para mantener las conclusiones verificables, honestas y fáciles de contrastar.
 

@@ -1,0 +1,72 @@
+---
+title: Enrique Ubaldo — Laboratorio de Seguridad Aplicada
+description: Experimentos controlados en Web/API AppSec, Cloud/DevSecOps y Seguridad de IA/LLMs.
+template: splash
+hero:
+  layout: centered
+  announcement:
+    text: Laboratorio de Seguridad Aplicada · EN / ES
+    link: /es/methodology/
+  title: Experimentos controlados en Web, Cloud e IA.
+  tagline: Cuaderno técnico abierto de un Consultor de Seguridad Ofensiva. Cada entrada pone a prueba una suposición concreta en un entorno aislado y documenta qué funciona, qué falla y qué decisión cambia en producción.
+  actions:
+    - text: Ver Experimentos
+      link: /es/experiments/
+      icon: right-arrow
+      variant: primary
+    - text: Método del Laboratorio
+      link: /es/methodology/
+      variant: secondary
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## Líneas de Investigación Activas
+
+<CardGrid>
+  <Card title="Web & API AppSec" icon="padlock">
+    <span class="lab-tag">WEB / API</span>
+
+    Límites de autorización (IDOR/BOLA, BFLA), ciclo de vida de sesiones, lógica de negocio y contraste entre validación manual y escáneres SAST/DAST.
+
+    [Ver línea](/es/experiments/)
+  </Card>
+  <Card title="Cloud & DevSecOps (AWS / Azure)" icon="server">
+    <span class="lab-tag">CLOUD / DEVSECOPS</span>
+
+    Fronteras de privilegios IAM, controles de seguridad en pipelines de GitHub Actions, exposición en servicios serverless/almacenamiento y brechas de detección.
+
+    [Ver línea](/es/experiments/)
+  </Card>
+  <Card title="Seguridad de IA & LLMs" icon="puzzle">
+    <span class="lab-tag">AI / LLM</span>
+
+    *Prompt injection* multiturno, inyección indirecta en flujos RAG y herramientas, mínimo privilegio en MCP y pruebas reproducibles con PyRIT y garak.
+
+    [Ver línea](/es/experiments/)
+  </Card>
+</CardGrid>
+
+## Estándar y Perfil
+
+<CardGrid>
+  <Card title="Estándar de Cuatro Pasos" icon="approve-check">
+    <span class="lab-tag">METODOLOGÍA</span>
+
+    1. **Hipótesis** — Qué supuesto o punto ciego frecuente se pone a prueba.
+    2. **Entorno controlado** — Montaje reproducible en lab propio o sandbox.
+    3. **Evidencia y límites** — Observaciones reales, fallos y condiciones límite.
+    4. **Implicación práctica** — Qué control reduce realmente el riesgo.
+
+    [Ver alcance y reglas éticas](/es/methodology/)
+  </Card>
+  <Card title="Experiencia y Credenciales" icon="open-book">
+    <span class="lab-tag">PERFIL</span>
+
+    Evaluaciones de seguridad ofensiva desde junio de 2025 en aplicaciones web, APIs, Android, infraestructura y AWS (metodología OWASP, PoCs manuales y retesting), pipelines DevSecOps en GitHub Actions y revisiones en AWS/LLMs.
+
+    <span class="lab-meta">CAPen (mérito) · CARTS · AzRTS · OCO-AI · CRTA · MCRTA · CNPen · Security+</span>
+
+    [LinkedIn](https://www.linkedin.com/in/herrius) · [GitHub](https://github.com/Herrius)
+  </Card>
+</CardGrid>

@@ -1,4 +1,7 @@
-# Experiments
+---
+title: Experiments
+description: Field notes organized across Web/API AppSec, Cloud/DevSecOps, and AI/LLM Security.
+---
 
 Field notes are organized around the three core domains of the lab. Entries are published only after running reproducible checks in an isolated environment and documenting both findings and limitations.
 
@@ -22,4 +25,4 @@ Focuses on direct and indirect prompt injection, multi-turn bypass patterns, too
 
 ---
 
-See [Lab Method](../methodology.md) for the standard structure and scope boundaries used in every experiment.
+See [Lab Method](/methodology/) for the standard structure and scope boundaries used in every experiment.

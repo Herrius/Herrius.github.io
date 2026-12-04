@@ -6,9 +6,16 @@ export default defineConfig({
   site: 'https://herrius.github.io',
   integrations: [
     starlight({
-      title: 'Enrique Ubaldo',
-      description: 'Applied Offensive Security Lab: Web/API, Cloud/DevSecOps & AI/LLM Security',
+      title: 'Herrius / Enrique Ubaldo',
+      description: 'Applied Offensive Security Research: AI/LLM, Web/API & Cloud/DevSecOps',
       defaultLocale: 'root',
+      head: [
+        {
+          tag: 'script',
+          content:
+            "try{var k='starlight-theme';if(!localStorage.getItem(k)){localStorage.setItem(k,'dark');}document.documentElement.dataset.theme=localStorage.getItem(k)||'dark';}catch(e){document.documentElement.dataset.theme='dark';}",
+        },
+      ],
       locales: {
         root: {
           label: 'English',
@@ -44,8 +51,8 @@ export default defineConfig({
             {
               slug: 'methodology',
               translations: {
-                en: 'Method',
-                es: 'Método',
+                en: 'Protocol',
+                es: 'Protocolo',
               },
             },
           ],
@@ -56,20 +63,20 @@ export default defineConfig({
       ],
       sidebar: [
         {
-          label: 'Research Lab',
+          label: 'Experiments',
           translations: {
-            es: 'Laboratorio',
+            es: 'Experimentos',
+          },
+          items: [{ autogenerate: { directory: 'experiments' } }],
+        },
+        {
+          label: 'Lab Protocol',
+          translations: {
+            es: 'Protocolo del Laboratorio',
           },
           items: [
             {
-              label: 'Experiments Overview',
-              translations: {
-                es: 'Resumen de Experimentos',
-              },
-              slug: 'experiments',
-            },
-            {
-              label: 'Lab Method & Scope',
+              label: 'Methodology & Scope',
               translations: {
                 es: 'Método y Alcance',
               },

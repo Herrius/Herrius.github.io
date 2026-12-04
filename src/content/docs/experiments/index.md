@@ -1,28 +1,19 @@
 ---
 title: Experiments
-description: Field notes organized across Web/API AppSec, Cloud/DevSecOps, and AI/LLM Security.
+description: Published lab experiments and field notes across AI/LLM, Web/API, and Cloud/DevSecOps security.
+sidebar:
+  order: 0
 ---
 
-Field notes are organized around the three core domains of the lab. Entries are published only after running reproducible checks in an isolated environment and documenting both findings and limitations.
+Every experiment follows the four-step validation protocol documented in [Lab Method](/methodology/) and runs strictly in isolated local environments or authorized scopes.
 
-## Track 1: Web & API AppSec
+## AI & LLM Security
 
-Focuses on authorization defects, session handling, business logic flaws, and comparing manual testing against automated SAST/DAST coverage.
+- [Bypassing 8 Layered LLM Defenses (Gandalf Lab)](/experiments/gandalf-8-levels/)
+- [Local LLM Red Teaming with PyRIT & LM Studio](/experiments/pyrit-lm-studio/)
+- [Isolating garak GPU Offload Failure on Windows](/experiments/garak-gpu-windows/)
 
-*First reproducible experiment batch in preparation.*
+## Web, API & Cloud Field Notes
 
-## Track 2: Cloud & DevSecOps (AWS / Azure)
-
-Focuses on IAM privilege boundaries, CI/CD pipeline gates in GitHub Actions, misconfigurations across serverless/storage services, and detection vs. exploitation paths.
-
-*First reproducible experiment batch in preparation.*
-
-## Track 3: AI & LLM Security
-
-Focuses on direct and indirect prompt injection, multi-turn bypass patterns, tool-calling / MCP privilege boundaries, and reproducible evaluation harnesses using local models, PyRIT, and garak.
-
-*First reproducible experiment batch in preparation.*
-
----
-
-See [Lab Method](/methodology/) for the standard structure and scope boundaries used in every experiment.
+- [Where Functional Tests Pass: Object Authorization & Session Gaps](/experiments/web-api-authorization/)
+- [CI/CD Quality Gates vs. Cloud IAM Lateral Paths](/experiments/cloud-devsecops-gates/)

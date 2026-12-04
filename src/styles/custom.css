@@ -228,6 +228,84 @@
     flex-shrink: 0;
   }
 
+  /* Barra de categorías explícitas (incluyendo categorías vacías futuras) */
+  .xpn-categories {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.42rem;
+    margin-bottom: 1.45rem;
+  }
+
+  .xpn-cat-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.64rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background-color: var(--surface);
+    color: var(--muted-foreground);
+    font-family: var(--sl-font);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .xpn-cat-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--foreground);
+  }
+
+  .xpn-cat-btn.is-active {
+    border-color: var(--xpn-accent);
+    background-color: var(--orange-low);
+    color: var(--foreground);
+    font-weight: 600;
+  }
+
+  .xpn-cat-count {
+    font-family: var(--sl-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.78rem;
+    color: var(--muted-foreground);
+  }
+
+  .xpn-cat-btn.is-active .xpn-cat-count {
+    color: var(--xpn-accent);
+  }
+
+  /* Estado vacío para categorías aún sin publicaciones */
+  .xpn-empty {
+    margin-top: 0.5rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border: 1px dashed var(--border-strong);
+    border-radius: 6px;
+    background-color: var(--surface);
+  }
+
+  .xpn-empty[hidden] {
+    display: none;
+  }
+
+  .xpn-empty-title {
+    margin: 0 0 0.45rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .xpn-empty-body {
+    margin: 0 auto 1.1rem;
+    max-width: 48ch;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--muted-foreground);
+  }
+
   /* Barra condicional de filtro activo */
   .xpn-filter-bar {
     display: flex;

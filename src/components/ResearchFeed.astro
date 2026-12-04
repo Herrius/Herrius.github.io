@@ -9,6 +9,17 @@ const { lang } = Astro.props;
 const data = feedData[lang];
 const experimentsHref = lang === 'es' ? '/es/experiments/' : '/experiments/';
 const protocolHref = lang === 'es' ? '/es/methodology/' : '/methodology/';
+
+const counts = new Map<string, number>();
+counts.set('all', data.posts.length);
+for (const cat of data.categories) {
+  if (cat.key !== 'all') {
+    counts.set(
+      cat.key,
+      data.posts.filter((post) => post.category === cat.key).length,
+    );
+  }
+}
 ---
 
 <section class="xpn-feed not-content" data-xpn-root>
@@ -33,6 +44,23 @@ const protocolHref = lang === 'es' ? '/es/methodology/' : '/methodology/';
     </a>
   </nav>
 
+  <nav class="xpn-categories" role="tablist" aria-label="Research categories">
+    {
+      data.categories.map((cat, idx) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          class:list={['xpn-cat-btn', idx === 0 && 'is-active']}
+          data-xpn-cat={cat.key}
+        >
+          <span>{cat.label}</span>
+          <span class="xpn-cat-count">{counts.get(cat.key) ?? 0}</span>
+        </button>
+      ))
+    }
+  </nav>
+
   <div class="xpn-filter-bar" data-xpn-filterbar hidden>
     <span>{data.filterPrefix} <strong data-xpn-active-tag></strong></span>
     <button type="button" class="xpn-clear-btn" data-xpn-clear>{data.clearFilter}</button>
@@ -41,7 +69,12 @@ const protocolHref = lang === 'es' ? '/es/methodology/' : '/methodology/';
   <div class="xpn-cards">
     {
       data.posts.map((post) => (
-        <article class="xpn-card" data-xpn-card data-xpn-tags={post.tags.join(',')}>
+        <article
+          class="xpn-card"
+          data-xpn-card
+          data-xpn-category={post.category}
+          data-xpn-tags={post.tags.join(',')}
+        >
           <div class="xpn-card-bg" aria-hidden="true">
             {post.bgKey === 'gandalf' && (
               <svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
@@ -162,6 +195,12 @@ const protocolHref = lang === 'es' ? '/es/methodology/' : '/methodology/';
     }
   </div>
 
+  <div class="xpn-empty" data-xpn-empty hidden>
+    <p class="xpn-empty-title">{data.emptyTitle}</p>
+    <p class="xpn-empty-body">{data.emptyBody}</p>
+    <button type="button" class="xpn-clear-btn" data-xpn-reset-cat>{data.showAllLabel}</button>
+  </div>
+
   <footer class="xpn-footer">
     <span>{data.footerText}</span>
   </footer>
@@ -170,23 +209,38 @@ const protocolHref = lang === 'es' ? '/es/methodology/' : '/methodology/';
 <script>
   document.querySelectorAll('[data-xpn-root]').forEach((root) => {
     const cards = Array.from(root.querySelectorAll('[data-xpn-card]'));
+    const catBtns = Array.from(root.querySelectorAll('[data-xpn-cat]'));
     const tagBtns = Array.from(root.querySelectorAll('[data-xpn-tag]'));
     const filterBar = root.querySelector('[data-xpn-filterbar]');
     const activeTagEl = root.querySelector('[data-xpn-active-tag]');
     const clearBtn = root.querySelector('[data-xpn-clear]');
+    const emptyBox = root.querySelector('[data-xpn-empty]');
+    const resetCatBtn = root.querySelector('[data-xpn-reset-cat]');
 
+    let activeCategory = 'all';
     let activeTag = '';
 
-    const applyTagFilter = (tag) => {
-      activeTag = activeTag === tag ? '' : tag;
+    const updateView = () => {
+      let visibleCount = 0;
 
       cards.forEach((card) => {
+        const cardCat = card.getAttribute('data-xpn-category') || '';
         const cardTags = (card.getAttribute('data-xpn-tags') || '').split(',');
-        card.hidden = Boolean(activeTag) && !cardTags.includes(activeTag);
+        const matchesCat = activeCategory === 'all' || cardCat === activeCategory;
+        const matchesTag = !activeTag || cardTags.includes(activeTag);
+        const visible = matchesCat && matchesTag;
+        card.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+
+      catBtns.forEach((btn) => {
+        const match = btn.getAttribute('data-xpn-cat') === activeCategory;
+        btn.classList.toggle('is-active', match);
+        btn.setAttribute('aria-selected', match ? 'true' : 'false');
       });
 
       tagBtns.forEach((btn) => {
-        btn.classList.toggle('is-active', btn.getAttribute('data-xpn-tag') === activeTag);
+        btn.classList.toggle('is-active', Boolean(activeTag) && btn.getAttribute('data-xpn-tag') === activeTag);
       });
 
       if (filterBar instanceof HTMLElement) {
@@ -195,15 +249,37 @@ const protocolHref = lang === 'es' ? '/es/methodology/' : '/methodology/';
       if (activeTagEl) {
         activeTagEl.textContent = activeTag;
       }
+      if (emptyBox instanceof HTMLElement) {
+        emptyBox.hidden = visibleCount > 0;
+      }
     };
 
-    tagBtns.forEach((btn) => {
+    catBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const tag = btn.getAttribute('data-xpn-tag') || '';
-        applyTagFilter(tag);
+        activeCategory = btn.getAttribute('data-xpn-cat') || 'all';
+        activeTag = '';
+        updateView();
       });
     });
 
-    clearBtn?.addEventListener('click', () => applyTagFilter(''));
+    tagBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const clickedTag = btn.getAttribute('data-xpn-tag') || '';
+        activeCategory = 'all';
+        activeTag = activeTag === clickedTag ? '' : clickedTag;
+        updateView();
+      });
+    });
+
+    clearBtn?.addEventListener('click', () => {
+      activeTag = '';
+      updateView();
+    });
+
+    resetCatBtn?.addEventListener('click', () => {
+      activeCategory = 'all';
+      activeTag = '';
+      updateView();
+    });
   });
 </script>

@@ -9,13 +9,11 @@ Every experiment follows the four-step validation protocol documented in [Lab Me
 
 ## Artificial Intelligence
 
-- [Bypassing 8 Layered LLM Defenses (Gandalf Lab)](/experiments/gandalf-8-levels/)
-- [Local LLM Red Teaming with PyRIT & LM Studio](/experiments/pyrit-lm-studio/)
-- [Isolating garak GPU Offload Failure on Windows](/experiments/garak-gpu-windows/)
+*Upcoming lab notes on prompt injection, local LLM red teaming, and adversarial model evaluation.*
 
 ## Web & API
 
-- [Where Functional Tests Pass: Object Authorization & Session Gaps](/experiments/web-api-authorization/)
+*Upcoming lab notes on web application vulnerabilities, API authorization boundaries, and session security.*
 
 ## Mobile / Android
 
@@ -23,7 +21,7 @@ Every experiment follows the four-step validation protocol documented in [Lab Me
 
 ## Cloud & DevSecOps
 
-- [CI/CD Quality Gates vs. Cloud IAM Lateral Paths](/experiments/cloud-devsecops-gates/)
+*Upcoming lab notes on CI/CD security gates, IAM privilege paths, and cloud configuration review.*
 
 ## Network & Red Team
 

@@ -13,7 +13,7 @@ Sitio estático bilingüe (EN/ES) construido con **Astro Starlight** y **starlig
 ## Cómo agregar un nuevo experimento
 
 1. Crea el artículo en `src/content/docs/experiments/mi-experimento.md` y su versión en `src/content/docs/es/experiments/mi-experimento.md`.
-2. Registra la tarjeta al inicio del arreglo `posts` en `src/data/posts.ts` indicando su `category` (`ai`, `web`, `mobile`, `cloud` o `network`).
+2. Registra la tarjeta al inicio del arreglo `posts` en `src/data/posts.ts` indicando su `category` (`ai`, `web`, `mobile`, `cloud` o `network`) y, opcionalmente, `bgLines` (arreglo de líneas de terminal para el fondo de la tarjeta).
 3. Previsualiza y valida en local:
 
 ```bash

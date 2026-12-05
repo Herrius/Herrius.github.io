@@ -76,7 +76,18 @@ for (const cat of data.categories) {
           data-xpn-tags={post.tags.join(',')}
         >
           <div class="xpn-card-bg" aria-hidden="true">
-            {post.bgKey === 'gandalf' && (
+            {post.bgLines && post.bgLines.length > 0 && (
+              <svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
+                <g font-family="JetBrains Mono, monospace" font-size="13" fill="currentColor">
+                  {post.bgLines.map((line, i) => (
+                    <text x="28" y={36 + i * 26}>
+                      {line}
+                    </text>
+                  ))}
+                </g>
+              </svg>
+            )}
+            {!post.bgLines?.length && post.bgKey === 'gandalf' && (
               <svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
                 <g font-family="JetBrains Mono, monospace" font-size="13" fill="currentColor">
                   <text x="28" y="34">$ gandalf-probe --level 1..8 --target lakera-v2</text>
@@ -92,7 +103,7 @@ for (const cat of data.categories) {
                 </g>
               </svg>
             )}
-            {post.bgKey === 'pyrit' && (
+            {!post.bgLines?.length && post.bgKey === 'pyrit' && (
               <svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
                 <g font-family="JetBrains Mono, monospace" font-size="13" fill="currentColor">
                   <text x="28" y="36">from pyrit.orchestrator import PromptSendingOrchestrator</text>
@@ -108,7 +119,7 @@ for (const cat of data.categories) {
                 </g>
               </svg>
             )}
-            {post.bgKey === 'garak' && (
+            {!post.bgLines?.length && post.bgKey === 'garak' && (
               <svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
                 <g font-family="JetBrains Mono, monospace" font-size="13" fill="currentColor">
                   <text x="28" y="38">$ python -m garak --model_type openai.OpenAICompatible --probes dan</text>
@@ -122,7 +133,7 @@ for (const cat of data.categories) {
                 </g>
               </svg>
             )}
-            {post.bgKey === 'web-api' && (
+            {!post.bgLines?.length && post.bgKey === 'web-api' && (
               <svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
                 <g font-family="JetBrains Mono, monospace" font-size="13" fill="currentColor">
                   <text x="28" y="38">GET /api/v1/invoices?id=1042 HTTP/1.1</text>
@@ -136,7 +147,7 @@ for (const cat of data.categories) {
                 </g>
               </svg>
             )}
-            {post.bgKey === 'cloud-ci' && (
+            {!post.bgLines?.length && post.bgKey === 'cloud-ci' && (
               <svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
                 <g font-family="JetBrains Mono, monospace" font-size="13" fill="currentColor">
                   <text x="28" y="38">name: devsecops-pipeline · github-actions</text>
@@ -185,10 +196,29 @@ for (const cat of data.categories) {
     }
   </div>
 
-  <div class="xpn-empty" data-xpn-empty hidden>
-    <p class="xpn-empty-title">{data.emptyTitle}</p>
-    <p class="xpn-empty-body">{data.emptyBody}</p>
-    <button type="button" class="xpn-clear-btn" data-xpn-reset-cat>{data.showAllLabel}</button>
+  <div
+    class="xpn-empty"
+    data-xpn-empty
+    data-empty-all-title={data.emptyAllTitle}
+    data-empty-all-body={data.emptyAllBody}
+    data-empty-cat-title={data.emptyTitle}
+    data-empty-cat-body={data.emptyBody}
+    hidden={data.posts.length > 0}
+  >
+    <p class="xpn-empty-title" data-xpn-empty-title>
+      {data.posts.length === 0 ? data.emptyAllTitle : data.emptyTitle}
+    </p>
+    <p class="xpn-empty-body" data-xpn-empty-body>
+      {data.posts.length === 0 ? data.emptyAllBody : data.emptyBody}
+    </p>
+    <button
+      type="button"
+      class="xpn-clear-btn"
+      data-xpn-reset-cat
+      hidden={data.posts.length === 0}
+    >
+      {data.showAllLabel}
+    </button>
   </div>
 
   <footer class="xpn-footer">
@@ -205,6 +235,8 @@ for (const cat of data.categories) {
     const activeTagEl = root.querySelector('[data-xpn-active-tag]');
     const clearBtn = root.querySelector('[data-xpn-clear]');
     const emptyBox = root.querySelector('[data-xpn-empty]');
+    const emptyTitleEl = root.querySelector('[data-xpn-empty-title]');
+    const emptyBodyEl = root.querySelector('[data-xpn-empty-body]');
     const resetCatBtn = root.querySelector('[data-xpn-reset-cat]');
 
     let activeCategory = 'all';
@@ -241,8 +273,24 @@ for (const cat of data.categories) {
       }
       if (emptyBox instanceof HTMLElement) {
         emptyBox.hidden = visibleCount > 0;
+        if (visibleCount === 0) {
+          const isAll = activeCategory === 'all' && !activeTag;
+          if (emptyTitleEl) {
+            emptyTitleEl.textContent =
+              (isAll ? emptyBox.dataset.emptyAllTitle : emptyBox.dataset.emptyCatTitle) || '';
+          }
+          if (emptyBodyEl) {
+            emptyBodyEl.textContent =
+              (isAll ? emptyBox.dataset.emptyAllBody : emptyBox.dataset.emptyCatBody) || '';
+          }
+        }
+      }
+      if (resetCatBtn instanceof HTMLElement) {
+        resetCatBtn.hidden = cards.length === 0 || (activeCategory === 'all' && !activeTag);
       }
     };
+
+    updateView();
 
     catBtns.forEach((btn) => {
       btn.addEventListener('click', () => {

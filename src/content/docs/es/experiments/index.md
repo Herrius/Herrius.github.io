@@ -9,13 +9,11 @@ Cada experimento sigue el protocolo de validación en cuatro pasos documentado e
 
 ## Inteligencia Artificial
 
-- [Evasión de 8 Capas Defensivas en LLM (Gandalf Lab)](/es/experiments/gandalf-8-levels/)
-- [Red Teaming Local de LLMs con PyRIT y LM Studio](/es/experiments/pyrit-lm-studio/)
-- [Aislamiento de Falla GPU en garak sobre Windows](/es/experiments/garak-gpu-windows/)
+*Próximamente: notas reproducibles sobre inyección de prompts, red teaming local de LLMs y evaluación adversarial.*
 
 ## Web y API
 
-- [Donde Aprueba QA: Autorización por Objeto y Sesiones Vivas](/es/experiments/web-api-authorization/)
+*Próximamente: notas reproducibles sobre vulnerabilidades web, límites de autorización en APIs y seguridad de sesiones.*
 
 ## Mobile / Android
 
@@ -23,7 +21,7 @@ Cada experimento sigue el protocolo de validación en cuatro pasos documentado e
 
 ## Cloud y DevSecOps
 
-- [Quality Gates en CI/CD frente a Rutas Laterales IAM en Cloud](/es/experiments/cloud-devsecops-gates/)
+*Próximamente: notas reproducibles sobre quality gates en CI/CD, rutas laterales IAM y revisión de configuraciones cloud.*
 
 ## Redes y Red Team
 

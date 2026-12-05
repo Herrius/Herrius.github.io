@@ -531,6 +531,15 @@
     border: 1px solid var(--border);
   }
 
+  .sl-markdown-content img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-block: 1.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
   @media (max-width: 640px) {
     .xpn-subnav {
       gap: 0.65rem 1.15rem;

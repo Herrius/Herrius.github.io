@@ -25,4 +25,4 @@ Cada experimento sigue el protocolo de validación en cuatro pasos documentado e
 
 ## Redes y Red Team
 
-*Próximamente: notas de laboratorio sobre rutas en Active Directory, enumeración de infraestructura y técnicas Red Team en entorno controlado.*
+- [Docker no es un sandbox para agentes de pentesting (y la VM no es solo para aprender)](/es/experiments/pentest-workstation-kvm-docker-agents/)

@@ -25,4 +25,4 @@ Every experiment follows the four-step validation protocol documented in [Lab Me
 
 ## Network & Red Team
 
-*Upcoming lab notes on Active Directory paths, infrastructure enumeration, and controlled red-team techniques.*
+- [Docker Is Not a Sandbox for Pentesting Agents (and VMs Are Not Just for Learning)](/experiments/pentest-workstation-kvm-docker-agents/)

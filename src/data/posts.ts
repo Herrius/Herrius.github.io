@@ -68,7 +68,27 @@ export const feedData: Record<Locale, FeedLocaleData> = {
     clearFilter: 'Clear filter',
     readMore: 'Read More »',
     footerText: 'Enrique Ubaldo · Applied Offensive Security Research · Isolated lab environments only',
-    posts: [],
+    posts: [
+      {
+        slug: 'pentest-workstation-kvm-docker-agents',
+        title: 'Docker Is Not a Sandbox for Pentesting Agents (and VMs Are Not Just for Learning)',
+        date: 'December 2026',
+        category: 'network',
+        tags: ['redteam', 'kvm', 'docker', 'ai-agents'],
+        excerpt:
+          'Why running offensive Docker tooling directly on a daily host breaks down under indirect prompt injection and raw network capabilities, and how we built a three-layer Ubuntu 24.04 KVM + disposable Kali container workstation.',
+        bgLines: [
+          '$ virt-install --connect qemu:///session --name pentest-vm --network bridge=virbr0',
+          '[+] guest: Ubuntu 24.04 LTS | SeaBIOS | snapshot base-limpia OK',
+          '$ ssh pentest-vm "sudo openvpn --config lab.ovpn" # tun0 confined to VM',
+          '$ ./tools.sh run nmap -sS -sV -p- 10.13.37.13',
+          '$ ./tools.sh hostile sample.bin # --network none --read-only --cap-drop ALL',
+          '[boundary] host keeps keys/vault clean | VM keeps VPN & untrusted artifacts',
+          '[contract] input: .ovpn only | output: sanitized Markdown report only',
+        ],
+        href: '/experiments/pentest-workstation-kvm-docker-agents/',
+      },
+    ],
   },
   es: {
     srHeading: 'Investigación en Seguridad Ofensiva de Enrique Ubaldo',
@@ -97,6 +117,26 @@ export const feedData: Record<Locale, FeedLocaleData> = {
     clearFilter: 'Limpiar filtro',
     readMore: 'Leer más »',
     footerText: 'Enrique Ubaldo · Investigación Aplicada en Seguridad Ofensiva · Solo entornos aislados',
-    posts: [],
+    posts: [
+      {
+        slug: 'pentest-workstation-kvm-docker-agents',
+        title: 'Docker no es un sandbox para agentes de pentesting (y la VM no es solo para aprender)',
+        date: 'Diciembre 2026',
+        category: 'network',
+        tags: ['redteam', 'kvm', 'docker', 'agentes-ia'],
+        excerpt:
+          'Por qué ejecutar Docker ofensivo directo en el host falla ante indirect prompt injection y capabilities de red, y cómo construimos una workstation en tres capas con Ubuntu 24.04 sobre KVM y contenedores desechables.',
+        bgLines: [
+          '$ virt-install --connect qemu:///session --name pentest-vm --network bridge=virbr0',
+          '[+] guest: Ubuntu 24.04 LTS | SeaBIOS | snapshot base-limpia OK',
+          '$ ssh pentest-vm "sudo openvpn --config lab.ovpn" # tun0 confinado en la VM',
+          '$ ./tools.sh run nmap -sS -sV -p- 10.13.37.13',
+          '$ ./tools.sh hostile muestra.bin # --network none --read-only --cap-drop ALL',
+          '[frontera] host sin VPN ni llaves expuestas | VM contiene artefactos',
+          '[contrato] entrada: solo .ovpn | salida: solo informe Markdown limpio',
+        ],
+        href: '/es/experiments/pentest-workstation-kvm-docker-agents/',
+      },
+    ],
   },
 };

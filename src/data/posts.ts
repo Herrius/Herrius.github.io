@@ -11,6 +11,7 @@ export interface ResearchPost {
   excerpt: string;
   bgKey?: BgKey;
   bgLines?: string[];
+  bgAccentIndex?: number;
   href: string;
 }
 
@@ -78,14 +79,18 @@ export const feedData: Record<Locale, FeedLocaleData> = {
         excerpt:
           'Why valid JWTs and HTTPS fail to isolate tenants, walked through three realistic SaaS cases covering sequential IDs, sibling endpoints, Base64 obfuscation, and cross-tenant PATCH mutations.',
         bgLines: [
+          'GET /factucloud/factura?id=1042 # session=org_korva -> 200 OK (own invoice)',
           'GET /factucloud/factura?id=1043 # session=org_korva -> exposes Clinica Altamira',
+          'PATCH /koraai/api/v1/workspaces/ws_204/agent -> 200 OK [BOLA cross-tenant]',
           'GET /factucloud/xml?id=1043     # unprotected sibling XML/JSON endpoint -> 200 OK',
           'Base64("1483") = MTQ4Mw==       # MediPulse obfuscated ID exposes Patient #1483',
-          'PATCH /koraai/api/v1/workspaces/ws_204/agent # org_nova rewrites org_legalflow',
           'SELECT * FROM facturas WHERE id = %s AND tenant_id = %s',
-          '[azn-check] session.tenant_id != resource.tenant_id -> HTTP 403 Forbidden',
-          '[defense] single policy + PostgreSQL RLS + negative CI/CD cross-tenant test',
+          'GET /factucloud/seguro/factura?id=1043 -> HTTP 403 [AZN-OBJECT-OWNERSHIP]',
+          'POST /graphql { ids: ["1042", "1043"] } -> verify per-object tenant filter',
+          'ENABLE ROW LEVEL SECURITY ON facturas; app.current_tenant_id = session.org',
+          '[ci-gate] negative cross-tenant test (Actor C -> Actor A) asserts 403 / 404',
         ],
+        bgAccentIndex: 2,
         href: '/experiments/idor-bola-saas-startups/',
       },
       {
@@ -99,12 +104,16 @@ export const feedData: Record<Locale, FeedLocaleData> = {
         bgLines: [
           '$ virt-install --connect qemu:///session --name pentest-vm --network bridge=virbr0',
           '[+] guest: Ubuntu 24.04 LTS | SeaBIOS | snapshot base-limpia OK',
+          '$ ./tools.sh hostile sample.bin # --network none --read-only --cap-drop ALL',
           '$ ssh pentest-vm "sudo openvpn --config lab.ovpn" # tun0 confined to VM',
           '$ ./tools.sh run nmap -sS -sV -p- 10.13.37.13',
-          '$ ./tools.sh hostile sample.bin # --network none --read-only --cap-drop ALL',
           '[boundary] host keeps keys/vault clean | VM keeps VPN & untrusted artifacts',
           '[contract] input: .ovpn only | output: sanitized Markdown report only',
+          'virsh snapshot-revert pentest-vm base-limpia --running',
+          'docker run --pids-limit 256 --memory 2g --security-opt no-new-privileges',
+          '[limit] GPU cracking stays off-VM; Windows AD shifts to isolated second VM',
         ],
+        bgAccentIndex: 2,
         href: '/experiments/pentest-workstation-kvm-docker-agents/',
       },
     ],
@@ -146,14 +155,18 @@ export const feedData: Record<Locale, FeedLocaleData> = {
         excerpt:
           'Por qué un JWT válido y HTTPS no bastan para aislar clientes, recorrido en tres casos SaaS reales sobre IDs secuenciales, endpoints hermanos, Base64 y mutaciones PATCH cross-tenant.',
         bgLines: [
+          'GET /factucloud/factura?id=1042 # session=org_korva -> 200 OK (propia)',
           'GET /factucloud/factura?id=1043 # session=org_korva -> expone Clinica Altamira',
+          'PATCH /koraai/api/v1/workspaces/ws_204/agent -> 200 OK [BOLA cross-tenant]',
           'GET /factucloud/xml?id=1043     # endpoint hermano XML/JSON sin control -> 200 OK',
           'Base64("1483") = MTQ4Mw==       # MediPulse: token opaco expone Paciente #1483',
-          'PATCH /koraai/api/v1/workspaces/ws_204/agent # org_nova altera org_legalflow',
           'SELECT * FROM facturas WHERE id = %s AND tenant_id = %s',
-          '[azn-check] session.tenant_id != resource.tenant_id -> HTTP 403 Forbidden',
-          '[defensa] política única + PostgreSQL RLS + test negativo cruzado en CI/CD',
+          'GET /factucloud/seguro/factura?id=1043 -> HTTP 403 [AZN-OBJECT-OWNERSHIP]',
+          'POST /graphql { ids: ["1042", "1043"] } -> validar filtro por objeto',
+          'ENABLE ROW LEVEL SECURITY ON facturas; app.current_tenant_id = session.org',
+          '[ci-gate] test negativo cruzado (Actor C -> Actor A) exige 403 / 404',
         ],
+        bgAccentIndex: 2,
         href: '/es/experiments/idor-bola-saas-startups/',
       },
       {
@@ -167,12 +180,16 @@ export const feedData: Record<Locale, FeedLocaleData> = {
         bgLines: [
           '$ virt-install --connect qemu:///session --name pentest-vm --network bridge=virbr0',
           '[+] guest: Ubuntu 24.04 LTS | SeaBIOS | snapshot base-limpia OK',
+          '$ ./tools.sh hostile muestra.bin # --network none --read-only --cap-drop ALL',
           '$ ssh pentest-vm "sudo openvpn --config lab.ovpn" # tun0 confinado en la VM',
           '$ ./tools.sh run nmap -sS -sV -p- 10.13.37.13',
-          '$ ./tools.sh hostile muestra.bin # --network none --read-only --cap-drop ALL',
           '[frontera] host sin VPN ni llaves expuestas | VM contiene artefactos',
           '[contrato] entrada: solo .ovpn | salida: solo informe Markdown limpio',
+          'virsh snapshot-revert pentest-vm base-limpia --running',
+          'docker run --pids-limit 256 --memory 2g --security-opt no-new-privileges',
+          '[limite] cracking GPU fuera de la VM; AD Windows en segunda VM aislada',
         ],
+        bgAccentIndex: 2,
         href: '/es/experiments/pentest-workstation-kvm-docker-agents/',
       },
     ],

@@ -77,10 +77,14 @@ for (const cat of data.categories) {
         >
           <div class="xpn-card-bg" aria-hidden="true">
             {post.bgLines && post.bgLines.length > 0 && (
-              <svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMid slice">
+              <svg viewBox="0 0 800 320" preserveAspectRatio="xMidYMin slice">
                 <g font-family="JetBrains Mono, monospace" font-size="13" fill="currentColor">
                   {post.bgLines.map((line, i) => (
-                    <text x="28" y={36 + i * 26}>
+                    <text
+                      x="28"
+                      y={34 + i * 26}
+                      fill={post.bgAccentIndex === i ? 'var(--xpn-accent)' : undefined}
+                    >
                       {line}
                     </text>
                   ))}

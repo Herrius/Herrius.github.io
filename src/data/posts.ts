@@ -70,6 +70,25 @@ export const feedData: Record<Locale, FeedLocaleData> = {
     footerText: 'Enrique Ubaldo · Applied Offensive Security Research · Isolated lab environments only',
     posts: [
       {
+        slug: 'idor-bola-saas-startups',
+        title: 'Why Your SaaS App Still Fails at IDOR and BOLA (and How to Audit It Properly)',
+        date: 'December 2026',
+        category: 'web',
+        tags: ['appsec', 'idor', 'bola', 'api-security'],
+        excerpt:
+          'Why valid JWTs and HTTPS fail to isolate tenants, walked through three realistic SaaS cases covering sequential IDs, sibling endpoints, Base64 obfuscation, and cross-tenant PATCH mutations.',
+        bgLines: [
+          'GET /factucloud/factura?id=1043 # session=org_korva -> exposes Clinica Altamira',
+          'GET /factucloud/xml?id=1043     # unprotected sibling XML/JSON endpoint -> 200 OK',
+          'Base64("1483") = MTQ4Mw==       # MediPulse obfuscated ID exposes Patient #1483',
+          'PATCH /koraai/api/v1/workspaces/ws_204/agent # org_nova rewrites org_legalflow',
+          'SELECT * FROM facturas WHERE id = %s AND tenant_id = %s',
+          '[azn-check] session.tenant_id != resource.tenant_id -> HTTP 403 Forbidden',
+          '[defense] single policy + PostgreSQL RLS + negative CI/CD cross-tenant test',
+        ],
+        href: '/experiments/idor-bola-saas-startups/',
+      },
+      {
         slug: 'pentest-workstation-kvm-docker-agents',
         title: 'Docker Is Not a Sandbox for Pentesting Agents (and VMs Are Not Just for Learning)',
         date: 'December 2026',
@@ -118,6 +137,25 @@ export const feedData: Record<Locale, FeedLocaleData> = {
     readMore: 'Leer más »',
     footerText: 'Enrique Ubaldo · Investigación Aplicada en Seguridad Ofensiva · Solo entornos aislados',
     posts: [
+      {
+        slug: 'idor-bola-saas-startups',
+        title: 'Por qué tu app SaaS sigue fallando en IDOR y BOLA (y cómo auditarlo con criterio real)',
+        date: 'Diciembre 2026',
+        category: 'web',
+        tags: ['appsec', 'idor', 'bola', 'seguridad-api'],
+        excerpt:
+          'Por qué un JWT válido y HTTPS no bastan para aislar clientes, recorrido en tres casos SaaS reales sobre IDs secuenciales, endpoints hermanos, Base64 y mutaciones PATCH cross-tenant.',
+        bgLines: [
+          'GET /factucloud/factura?id=1043 # session=org_korva -> expone Clinica Altamira',
+          'GET /factucloud/xml?id=1043     # endpoint hermano XML/JSON sin control -> 200 OK',
+          'Base64("1483") = MTQ4Mw==       # MediPulse: token opaco expone Paciente #1483',
+          'PATCH /koraai/api/v1/workspaces/ws_204/agent # org_nova altera org_legalflow',
+          'SELECT * FROM facturas WHERE id = %s AND tenant_id = %s',
+          '[azn-check] session.tenant_id != resource.tenant_id -> HTTP 403 Forbidden',
+          '[defensa] política única + PostgreSQL RLS + test negativo cruzado en CI/CD',
+        ],
+        href: '/es/experiments/idor-bola-saas-startups/',
+      },
       {
         slug: 'pentest-workstation-kvm-docker-agents',
         title: 'Docker no es un sandbox para agentes de pentesting (y la VM no es solo para aprender)',

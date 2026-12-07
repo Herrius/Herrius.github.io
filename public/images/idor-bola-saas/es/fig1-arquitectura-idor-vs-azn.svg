@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" role="img" aria-labelledby="fig1-title fig1-desc">
+  <title id="fig1-title">Comparación entre consulta directa sin control de propiedad y validación AZN por tenant</title>
+  <desc id="fig1-desc">Dos carriles comparando el flujo vulnerable que devuelve HTTP 200 OK con datos de otro tenant frente al flujo seguro que filtra por tenant_id de sesión y responde HTTP 403.</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .lane-vuln { fill: #fffafa; stroke: #fecaca; stroke-width: 1.5; }
+      .lane-safe { fill: #f4fbf8; stroke: #a7f3d0; stroke-width: 1.5; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box-vuln { fill: #fef2f2; stroke: #b91c1c; stroke-width: 1.5; }
+      .box-safe { fill: #ecfdf5; stroke: #0d6e52; stroke-width: 1.5; }
+      .title-sans { font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif; font-size: 14px; font-weight: 700; fill: #111827; }
+      .sub-sans { font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif; font-size: 12.5px; fill: #4b5563; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11.5px; fill: #111827; }
+      .lbl-vuln { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 13px; font-weight: 700; fill: #b91c1c; }
+      .lbl-safe { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 13px; font-weight: 700; fill: #0d6e52; }
+      .arrow { stroke: #64748b; stroke-width: 1.6; fill: none; }
+      .arrow-vuln { stroke: #b91c1c; stroke-width: 1.8; fill: none; }
+      .arrow-safe { stroke: #0d6e52; stroke-width: 1.8; fill: none; }
+    </style>
+    <marker id="m-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d6e52"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="920" height="380" rx="6"/>
+
+  <!-- Carril superior: Vulnerable -->
+  <rect class="lane-vuln" x="20" y="20" width="880" height="156" rx="8"/>
+  <text class="lbl-vuln" x="38" y="45">Flujo vulnerable (IDOR / BOLA): autenticación válida sin autorización por objeto</text>
+
+  <rect class="box" x="38" y="64" width="166" height="90" rx="6"/>
+  <text class="title-sans" x="52" y="88">Usuario A</text>
+  <text class="mono" x="52" y="109">tenant: org_korva</text>
+  <text class="sub-sans" x="52" y="131">Sesión JWT legítima</text>
+
+  <line class="arrow" x1="204" y1="109" x2="238" y2="109" marker-end="url(#m-gray)"/>
+
+  <rect class="box" x="242" y="64" width="188" height="90" rx="6"/>
+  <text class="title-sans" x="256" y="88">Middleware Auth</text>
+  <text class="mono" x="256" y="109">GET /factura?id=1043</text>
+  <text class="sub-sans" x="256" y="131">Firma JWT válida: pasa</text>
+
+  <line class="arrow-vuln" x1="430" y1="109" x2="464" y2="109" marker-end="url(#m-red)"/>
+
+  <rect class="box-vuln" x="468" y="64" width="212" height="90" rx="6"/>
+  <text class="title-sans" x="482" y="88">Consulta sin alcance</text>
+  <text class="mono" x="482" y="109">SELECT * FROM facturas</text>
+  <text class="mono" x="482" y="128">WHERE id = 1043</text>
+
+  <line class="arrow-vuln" x1="680" y1="109" x2="714" y2="109" marker-end="url(#m-red)"/>
+
+  <rect class="box-vuln" x="718" y="64" width="164" height="90" rx="6"/>
+  <text class="lbl-vuln" x="732" y="88">HTTP 200 OK</text>
+  <text class="sub-sans" x="732" y="110">Expone datos fiscales</text>
+  <text class="mono" x="732" y="131">de org_altamira</text>
+
+  <!-- Carril inferior: Corregido -->
+  <rect class="lane-safe" x="20" y="200" width="880" height="160" rx="8"/>
+  <text class="lbl-safe" x="38" y="225">Flujo corregido (AZN): control de propiedad derivado siempre de la sesión</text>
+
+  <rect class="box" x="38" y="244" width="166" height="94" rx="6"/>
+  <text class="title-sans" x="52" y="268">Usuario A</text>
+  <text class="mono" x="52" y="289">tenant: org_korva</text>
+  <text class="sub-sans" x="52" y="311">Sesión JWT legítima</text>
+
+  <line class="arrow" x1="204" y1="291" x2="238" y2="291" marker-end="url(#m-gray)"/>
+
+  <rect class="box" x="242" y="244" width="188" height="94" rx="6"/>
+  <text class="title-sans" x="256" y="268">Auth + Política AZN</text>
+  <text class="mono" x="256" y="289">GET /seguro/factura</text>
+  <text class="sub-sans" x="256" y="311">Extrae tenant del token</text>
+
+  <line class="arrow-safe" x1="430" y1="291" x2="464" y2="291" marker-end="url(#m-green)"/>
+
+  <rect class="box-safe" x="468" y="244" width="212" height="94" rx="6"/>
+  <text class="title-sans" x="482" y="268">Consulta con tenant</text>
+  <text class="mono" x="482" y="289">WHERE id = 1043</text>
+  <text class="mono" x="482" y="308">AND tenant = session.org</text>
+
+  <line class="arrow-safe" x1="680" y1="291" x2="714" y2="291" marker-end="url(#m-green)"/>
+
+  <rect class="box-safe" x="718" y="244" width="164" height="94" rx="6"/>
+  <text class="lbl-safe" x="732" y="268">HTTP 403 / 404</text>
+  <text class="sub-sans" x="732" y="290">Acceso bloqueado</text>
+  <text class="sub-sans" x="732" y="311">+ registro de auditoría</text>
+</svg>

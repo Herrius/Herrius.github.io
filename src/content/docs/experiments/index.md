@@ -13,7 +13,7 @@ Every experiment follows the four-step validation protocol documented in [Lab Me
 
 ## Web & API
 
-*Upcoming lab notes on web application vulnerabilities, API authorization boundaries, and session security.*
+- [Why Your SaaS App Still Fails at IDOR and BOLA (and How to Audit It Properly)](/experiments/idor-bola-saas-startups/)
 
 ## Mobile / Android
 

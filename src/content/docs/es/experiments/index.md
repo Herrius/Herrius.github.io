@@ -13,7 +13,7 @@ Cada experimento sigue el protocolo de validación en cuatro pasos documentado e
 
 ## Web y API
 
-*Próximamente: notas reproducibles sobre vulnerabilidades web, límites de autorización en APIs y seguridad de sesiones.*
+- [Por qué tu app SaaS sigue fallando en IDOR y BOLA (y cómo auditarlo con criterio real)](/es/experiments/idor-bola-saas-startups/)
 
 ## Mobile / Android
 

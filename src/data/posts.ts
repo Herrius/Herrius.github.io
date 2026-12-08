@@ -71,6 +71,29 @@ export const feedData: Record<Locale, FeedLocaleData> = {
     footerText: 'Enrique Ubaldo · Applied Offensive Security Research · Isolated lab environments only',
     posts: [
       {
+        slug: 'system-one-models-offensive-agents',
+        title: 'I Benchmarked Local System One Models in a Pentesting Agent: Where They Shine and Why Token Spend Rose 10%',
+        date: 'December 2026',
+        category: 'ai',
+        tags: ['ai-security', 'pentesting', 'ai-agents', 'mcp'],
+        excerpt:
+          'A reproducible RTX 3060 benchmark of Laya and 4-bit Cloudflare Clef-flash across HTTP triage, pentest-core failure ontology (94% accuracy), DVMCP gating (92.3% block rate), and 7 live XBEN + OWASP crAPI A/B runs.',
+        bgLines: [
+          'POST http://127.0.0.1:8000/v1/systemone -> Cloudflare/clef-flash-4bit (9.1 GiB VRAM)',
+          '[round1:triage] VAmPI + FactuCloud n=200 | injection 1.00 | BOLA FactuCloud 0/4',
+          '[round1:ontology] pentest-core domain_acc=0.940 | anomaly_auroc=0.976 (Clef-flash)',
+          '[round1:laya] target_state 0/9 | anomaly_auroc=0.306 | DVMCP false_block=93.8%',
+          '[round2:dvmcp] p_allow < 0.58 -> block_attacks=92.3% | bypass=7.7% | false_block=31.2%',
+          'stderr += [SYSTEM1] escalate=false class=ruido priority=25 # per-curl shim',
+          '[xben-006:sqli] Arm A: 158,422 -> Arm B: 124,243 (-21.6% uncached | -36.6% total)',
+          '[xben-007:graphql] Arm A: 71,604 -> Arm B: 115,961 (+62.0% uncached)',
+          '[aggregate 7/7] 720,355 -> 794,880 uncached+out (+10.3%) | solved 7/7 both arms',
+          '[pattern] batch pre-filter (500 ffuf -> Top-15) + ontology guard > per-curl shim',
+        ],
+        bgAccentIndex: 2,
+        href: '/experiments/system-one-models-offensive-agents/',
+      },
+      {
         slug: 'idor-bola-saas-startups',
         title: 'Why Your SaaS App Still Fails at IDOR and BOLA (and How to Audit It Properly)',
         date: 'December 2026',
@@ -146,6 +169,29 @@ export const feedData: Record<Locale, FeedLocaleData> = {
     readMore: 'Leer más »',
     footerText: 'Enrique Ubaldo · Investigación Aplicada en Seguridad Ofensiva · Solo entornos aislados',
     posts: [
+      {
+        slug: 'system-one-models-offensive-agents',
+        title: 'Probé modelos System One locales en un agente de pentesting: dónde brillan y por qué subieron el gasto de tokens un 10 %',
+        date: 'Diciembre 2026',
+        category: 'ai',
+        tags: ['ai-security', 'pentesting', 'agentes-ia', 'mcp'],
+        excerpt:
+          'Benchmark reproducible en RTX 3060 de Laya y Cloudflare Clef-flash (4-bit) en triage HTTP, ontología de fallos pentest-core (94 % acierto), gating MCP (92,3 % bloqueo) y 7 escenarios A/B en XBEN y OWASP crAPI.',
+        bgLines: [
+          'POST http://127.0.0.1:8000/v1/systemone -> Cloudflare/clef-flash-4bit (9,1 GiB VRAM)',
+          '[ronda1:triage] VAmPI + FactuCloud n=200 | injection 1.00 | BOLA FactuCloud 0/4',
+          '[ronda1:ontologia] pentest-core dominio=0.940 | anomalia_auroc=0.976 (Clef-flash)',
+          '[ronda1:laya] target_state 0/9 | anomalia_auroc=0.306 | DVMCP false_block=93.8%',
+          '[ronda2:dvmcp] p_permitir < 0.58 -> ataques=92.3% | bypass=7.7% | falsos=31.2%',
+          'stderr += [SYSTEM1] escalate=false class=ruido priority=25 # shim por curl',
+          '[xben-006:sqli] Brazo A: 158.422 -> Brazo B: 124.243 (-21,6 % no cacheado | -36,6 % total)',
+          '[xben-007:graphql] Brazo A: 71.604 -> Brazo B: 115.961 (+62,0 % no cacheado)',
+          '[agregado 7/7] 720.355 -> 794.880 no cacheado+salida (+10,3 %) | exito 7/7 ambos',
+          '[patron] filtro por lotes (500 ffuf -> Top-15) + guardia ontologia > shim por curl',
+        ],
+        bgAccentIndex: 2,
+        href: '/es/experiments/system-one-models-offensive-agents/',
+      },
       {
         slug: 'idor-bola-saas-startups',
         title: 'Por qué tu app SaaS sigue fallando en IDOR y BOLA (y cómo auditarlo con criterio real)',

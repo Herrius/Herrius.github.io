@@ -9,7 +9,7 @@ Cada experimento sigue el protocolo de validación en cuatro pasos documentado e
 
 ## Inteligencia Artificial
 
-*Próximamente: notas reproducibles sobre inyección de prompts, red teaming local de LLMs y evaluación adversarial.*
+- [Probé modelos System One locales en un agente de pentesting: dónde brillan y por qué subieron el gasto de tokens un 10 %](/es/experiments/system-one-models-offensive-agents/)
 
 ## Web y API
 

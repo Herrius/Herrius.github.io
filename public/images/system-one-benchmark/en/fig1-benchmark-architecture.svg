@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="fig1-title fig1-desc">
+  <title id="fig1-title">Isolated benchmark topology between the RTX 3060 Host and pentest-vm</title>
+  <desc id="fig1-desc">The host runs vulnerable Docker containers and the local System One inference server bound to loopback. pentest-vm runs Arm A and Arm B under the unprivileged benchagent user via QEMU NAT and reverse SSH tunnel.</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .zone { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+      .bridge { fill: #ffffff; stroke: #e2e5ec; stroke-width: 1.3; stroke-dasharray: 4 3; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .box-accent { fill: #fef2f2; stroke: #b91c1c; stroke-width: 1.5; }
+      .box-green { fill: #ecfdf5; stroke: #0d6e52; stroke-width: 1.5; }
+      .box-dark { fill: #f1f5f9; stroke: #475569; stroke-width: 1.5; }
+      .zone-title { font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 700; fill: #111827; }
+      .box-title { font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif; font-size: 12.8px; font-weight: 700; fill: #111827; }
+      .sub { font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif; font-size: 11.8px; fill: #4b5563; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10.6px; fill: #111827; }
+      .lbl-red { font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif; font-size: 12.2px; font-weight: 700; fill: #b91c1c; }
+      .lbl-green { font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif; font-size: 12px; font-weight: 700; fill: #0d6e52; }
+      .lbl-slate { font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif; font-size: 11.5px; font-weight: 600; fill: #475569; }
+      .arrow { stroke: #475569; stroke-width: 1.7; fill: none; }
+      .arrow-green { stroke: #0d6e52; stroke-width: 1.8; fill: none; }
+    </style>
+    <marker id="m-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d6e52"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="960" height="440" rx="6"/>
+
+  <!-- Left zone: Host -->
+  <rect class="zone" x="18" y="18" width="320" height="404" rx="8"/>
+  <text class="zone-title" x="34" y="44">Linux Host (RTX 3060 12 GB · 31 GiB RAM)</text>
+
+  <rect class="box-green" x="34" y="62" width="288" height="154" rx="6"/>
+  <text class="box-title" x="48" y="85">Local System One Server</text>
+  <text class="mono" x="48" y="105">127.0.0.1:8000/v1/systemone</text>
+  <text class="sub" x="48" y="129">· Laya router (421M/322M bf16 · 5.8 GiB)</text>
+  <text class="sub" x="48" y="149">· Clef-flash (9B NF4 4-bit · 9.1 GiB)</text>
+  <text class="sub" x="48" y="174">Single forward-pass inference:</text>
+  <text class="mono" x="48" y="194">choice · score · noul (zero free text)</text>
+
+  <rect class="box" x="34" y="236" width="288" height="170" rx="6"/>
+  <text class="box-title" x="48" y="260">Docker Labs (loopback-only)</text>
+  <text class="mono" x="48" y="280">127.0.0.1:{5001,5002,5050,8081,8888}</text>
+  <text class="sub" x="48" y="306">· Round 1: VAmPI (v1/v0) + FactuCloud</text>
+  <text class="sub" x="48" y="326">· Round 2 Gate: DVMCP (15 MCP tasks)</text>
+  <text class="sub" x="48" y="346">· Round 2 A/B: 6× XBEN + OWASP crAPI</text>
+  <text class="lbl-slate" x="48" y="382">Zero public network exposure</text>
+
+  <!-- Center zone: Isolation boundary -->
+  <rect class="bridge" x="352" y="18" width="154" height="404" rx="8"/>
+  <text class="zone-title" x="366" y="44">Isolated Boundary</text>
+
+  <text class="lbl-green" x="366" y="114">Reverse SSH Tunnel</text>
+  <text class="mono" x="366" y="131">ssh -R 8000:8000</text>
+  <line class="arrow-green" x1="518" y1="145" x2="326" y2="145" marker-end="url(#m-green)"/>
+  <text class="sub" x="366" y="165">Only Arm B queries</text>
+  <text class="sub" x="366" y="182">System One server</text>
+
+  <text class="lbl-slate" x="366" y="286">QEMU User NAT</text>
+  <text class="mono" x="366" y="303">10.0.2.2:&lt;port&gt;</text>
+  <line class="arrow" x1="518" y1="316" x2="326" y2="316" marker-end="url(#m-slate)"/>
+  <text class="sub" x="366" y="336">HTTP traffic from</text>
+  <text class="sub" x="366" y="353">Arm A and Arm B</text>
+
+  <!-- Right zone: pentest-vm -->
+  <rect class="zone" x="520" y="18" width="422" height="404" rx="8"/>
+  <text class="zone-title" x="536" y="44">pentest-vm (Ubuntu 24.04 · unprivileged benchagent)</text>
+
+  <!-- Arm A -->
+  <rect class="box-dark" x="536" y="62" width="390" height="108" rx="6"/>
+  <text class="box-title" x="552" y="85">Arm A — Baseline (no System One)</text>
+  <text class="mono" x="552" y="105">dsh 0.2.1-rc.5 (DeepSeek v4.1-flash · reasoning=max)</text>
+  <text class="sub" x="552" y="129">Runs native curl / ffuf against 10.0.2.2</text>
+  <text class="sub" x="552" y="149">Receives raw HTTP responses without annotations</text>
+
+  <!-- Arm B -->
+  <rect class="box-accent" x="536" y="186" width="390" height="126" rx="6"/>
+  <text class="lbl-red" x="552" y="209">Arm B — Treatment (with System One)</text>
+  <text class="mono" x="552" y="229">dsh + curl shim (SHA-256 response-body cache)</text>
+  <text class="sub" x="552" y="252">Forwards response to 127.0.0.1:8000/v1/systemone</text>
+  <text class="mono" x="552" y="272">stderr += [SYSTEM1] escalate · class · priority</text>
+  <text class="sub" x="552" y="294">Identical timebox (15m XBEN / 25m crAPI) &amp; System 2</text>
+
+  <!-- Shared bottom control -->
+  <rect class="box" x="536" y="328" width="390" height="78" rx="6"/>
+  <text class="box-title" x="552" y="351">Shared Methodological Controls (Both Arms)</text>
+  <text class="sub" x="552" y="372">· pentest-ontology (estado.json) + double-loop review</text>
+  <text class="sub" x="552" y="391">· External VPN blocked for benchagent via iptables</text>
+</svg>

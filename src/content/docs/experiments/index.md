@@ -9,7 +9,7 @@ Every experiment follows the four-step validation protocol documented in [Lab Me
 
 ## Artificial Intelligence
 
-*Upcoming lab notes on prompt injection, local LLM red teaming, and adversarial model evaluation.*
+- [I Benchmarked Local System One Models in a Pentesting Agent: Where They Shine and Why Token Spend Rose 10%](/experiments/system-one-models-offensive-agents/)
 
 ## Web & API
 
